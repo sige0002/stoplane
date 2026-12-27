@@ -37,7 +37,7 @@ def goals(robot, count, seed):
     return result
 
 
-def score(robot, model, targets, omega):
+def score(robot, model, targets, omega, *, outcomes=None):
     contacts = small_gap = arrived = completed = failed = interventions = 0
     times = []
     for target in targets:
@@ -62,7 +62,10 @@ def score(robot, model, targets, omega):
         small_gap += gap < MARGIN
         arrived += reached
         failed += not valid
-        completed += reached and gap >= MARGIN
+        success = reached and gap >= MARGIN
+        completed += success
+        if outcomes is not None:
+            outcomes.append(success)
     times.sort()
     return dict(
         episodes=len(targets),
@@ -79,7 +82,19 @@ def score(robot, model, targets, omega):
     )
 
 
-def compare(count, seed):
+def paired_results(targets, stop, cbf):
+    gained = lost = both = neither = 0
+    rows = []
+    for target, before, after in zip(targets, stop, cbf, strict=True):
+        gained += after and not before
+        lost += before and not after
+        both += before and after
+        neither += not before and not after
+        rows.append(dict(target=target, stop_check=before, cbf_stop=after))
+    return dict(gained=gained, lost=lost, both=both, neither=neither, goals=rows)
+
+
+def compare(count, seed, *, paired=False):
     robot = openarm()
     spec = robot.spec
     baseline = Model(
@@ -90,22 +105,30 @@ def compare(count, seed):
         )
     )
     targets = goals(robot, count, seed)
-    return dict(
+    stop = [] if paired else None
+    cbf = [] if paired else None
+    report = dict(
         python=platform.python_version(),
         machine=platform.machine(),
         count=count,
         seed=seed,
         joint_limits=score(robot, baseline, targets, 0),
-        stop_check=score(robot, robot, targets, 0),
-        cbf_stop=score(robot, robot, targets, 12),
+        stop_check=score(robot, robot, targets, 0, outcomes=stop),
+        cbf_stop=score(robot, robot, targets, 12, outcomes=cbf),
     )
+    if paired:
+        report["paired"] = paired_results(targets, stop, cbf)
+    return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--count", type=int, default=256)
     parser.add_argument("--seed", type=int, default=7301)
+    parser.add_argument(
+        "--paired", action="store_true", help="include per-goal success with and without the CBF"
+    )
     args = parser.parse_args()
     if args.count < 1:
         parser.error("count must be positive")
-    print(json.dumps(compare(args.count, args.seed), indent=2))
+    print(json.dumps(compare(args.count, args.seed, paired=args.paired), indent=2))

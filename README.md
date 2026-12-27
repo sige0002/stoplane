@@ -86,6 +86,10 @@ The CBF uses both bodies' velocities, Jacobians and acceleration bias. The guard
 
 On a [seeded set of 256 simulated OpenArm reaches](docs/verification.md), **234** reached the goal within 2.4 s while keeping the 10 mm margin, compared with **208** for the stop check alone. The full filter still missed 22 goals. It is a local controller and can get stuck. For a motion planner or a human-contact model, see the [related work](docs/research.md).
 
+Across [two batches of 256 matched goals](docs/verification.md#which-goals-changed), adding the CBF turned 48 misses into successes and lost no previous successes. Both batches assume ideal tracking.
+
+**Check the braking assumptions.** In a [single-slide simulation](docs/verification.md#when-does-the-stop-prediction-change), Guard predicts a stop at 374 mm. Changing only the brake to a jerk-limited profile puts the endpoint at 454 mm, past first contact at 450 mm. A separate example shows how a 19 ms old measurement can pass the timestamp check and still hide 15.2 mm of travel. Run `python tools/stop_limits.py` from an installed checkout. Both cases violate the motion assumptions.
+
 ## What if every joint is within its torque limit?
 
 In the [powered stop example](examples/effort.py), a local projection respects every torque bound but still requires **70.18 W** of gross mechanical absorption on a simulated 50 W budget. The example rejects that request. It separately runs [QDDstop](https://github.com/sige0002/qddstop) from the original state and checks linear interpolation of all 351 samples. The payload contributes to inertia. Add its actual shape to the scene before drawing conclusions about clearance.

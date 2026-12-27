@@ -26,6 +26,52 @@ A reach requires terminal joint-space L2 error below 0.01 rad. Margin counts use
 
 Twenty-two goals still miss the deadline with the full filter. A local correction can get trapped, follow a poor route or reject motion because an envelope is conservative. Nothing in this benchmark establishes equivalence with a global planner or a hard real-time controller. A differently mounted robot, contact task or scene distribution may produce different results.
 
+## Which goals changed?
+
+Use `--paired` to include every target and its two reached-with-margin flags in `paired.goals`. Both controllers start from the same home pose and receive the same target at every tick. Their simulated states can diverge. To reproduce the counts, run both commands after installing this checkout.
+
+```sh
+python tools/benchmark.py --paired --count 256 --seed 7301 > paired-7301.json
+python tools/benchmark.py --paired --count 256 --seed 7302 > paired-7302.json
+```
+
+| Seed | Both succeed | Only CBF + stop (gained) | Only stop check (lost) | Neither succeeds |
+| --- | ---: | ---: | ---: | ---: |
+| 7301 | 208 | 26 | 0 | 22 |
+| 7302 | 211 | 22 | 0 | 23 |
+
+The 48 gains and zero losses apply to these two simulated batches. Both use the same pose distribution and capsule model for scoring. We did not independently establish whether a feasible route exists for the 45 shared misses. The test does not measure controller tracking, braking capability or between-sample mesh contact.
+
+## When does the stop prediction change?
+
+```sh
+python tools/stop_limits.py
+```
+
+This offline simulation uses the [single slide](../examples/servo.cpp). The tool moves toward a post at 0.8 m/s with an acceleration limit of 4 m/s². A tool center at 440 mm leaves 10 mm of clearance. Contact starts at 450 mm. Each example changes one assumption in the [motion contract](contract.md). The reported endpoints continue the modeled motion through any contact without simulating contact forces.
+
+**Jerk-limited brake.** Start at 270 mm with zero acceleration and request 370 mm. Guard accepts a constant-speed tick (10 ms) and reserves another 20 ms at that speed. It predicts a stop at 374 mm, assuming instantaneous application of full deceleration. Limit jerk to 20 m/s³ and require acceleration to return to zero at rest. Braking immediately would stop at 430 mm. Keeping the same tick and coast adds 24 mm, putting the endpoint at **454 mm**.
+
+The script varies the initial position from 200 to 359 mm in 1 mm steps. It keeps only targets 100 mm ahead and strictly below 440 mm, a constant-speed `track` decision and an immediate jerk-limited stop strictly below 440 mm. Counts refer to the jerk-limited endpoint **after** the tick and coast. Each row has its own eligible set. These counts do not estimate contact rates on a real robot.
+
+| Jerk limit (m/s³) | Eligible | Gap ≤ 10 mm | Of those, contact |
+| ---: | ---: | ---: | ---: |
+| 20 | 80 | 24 | 14 |
+| 40 | 120 | 24 | 14 |
+| 80 | 121 | 5 | 0 |
+| 160 | 121 | 0 | 0 |
+
+For speed `v` and jerk limit `j`, the symmetric brake reaches peak deceleration `a = min(4, sqrt(v*j))`. Its duration is `v/a + a/j` and its distance is half that duration times `v`. Optionally cross-check the four distances with [Ruckig](https://github.com/pantor/ruckig) in velocity mode, starting and ending with zero acceleration. Stoplane supplies the geometry and the tick. Ruckig supplies only the independent braking distances.
+
+```sh
+python -m pip install ruckig==0.19.4
+python tools/stop_limits.py --ruckig
+```
+
+**Delayed measurement.** Request an immediate brake with a 19 ms old measurement of 357 mm. The default 20 ms timestamp check passes. Guard computes 437 mm from the supplied state. If the slide continued at 0.8 m/s before the request, it already traveled another 15.2 mm. Even the ideal brake would then end at **452.2 mm**. The coast allowance after a proposed tick does not compensate for earlier motion.
+
+Both examples go beyond the model. Before relying on a stop prediction, independently bound motion since measurement and check the trajectory the downstream controller actually follows. Multiple axes can take different paths under smoothing. An endpoint alone cannot establish clearance along those paths.
+
 ## Tick cost
 
 One Linux aarch64 run with CPython 3.12.12, GCC 13.3 and the release build, timed around Python `Guard.step`. Each method ran 61,440 ticks. This includes Python result construction and excludes scene scoring, inference, communications and hardware.
