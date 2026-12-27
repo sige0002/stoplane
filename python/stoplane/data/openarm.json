@@ -1,0 +1,802 @@
+{
+  "name": "OpenArm V2",
+  "joints": [
+    {
+      "name": "openarm_left_joint1",
+      "parent": null,
+      "xyz": [
+        0.0,
+        0.0925,
+        0.697
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -3.4907,
+      "upper": 1.3963,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_left_joint2",
+      "parent": "openarm_left_joint1",
+      "xyz": [
+        0.0,
+        0.06,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "lower": -3.3161,
+      "upper": 0.17453,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_left_joint3",
+      "parent": "openarm_left_joint2",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.06625
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "lower": -1.5708,
+      "upper": 1.5708,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_left_joint4",
+      "parent": "openarm_left_joint3",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.15375
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "lower": 0.0,
+      "upper": 2.4435,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_left_joint5",
+      "parent": "openarm_left_joint4",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.0955
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "lower": -1.5708,
+      "upper": 1.5708,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_left_joint6",
+      "parent": "openarm_left_joint5",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.1205
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "lower": -0.7854,
+      "upper": 0.7854,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_left_joint7",
+      "parent": "openarm_left_joint6",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "lower": -1.5708,
+      "upper": 1.5708,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_right_joint1",
+      "parent": null,
+      "xyz": [
+        0.0,
+        -0.0925,
+        0.697
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "lower": -1.3963,
+      "upper": 3.4907,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_right_joint2",
+      "parent": "openarm_right_joint1",
+      "xyz": [
+        0.0,
+        -0.06,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "lower": -0.17453,
+      "upper": 3.3161,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_right_joint3",
+      "parent": "openarm_right_joint2",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.06625
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "lower": -1.5708,
+      "upper": 1.5708,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_right_joint4",
+      "parent": "openarm_right_joint3",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.15375
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "lower": 0.0,
+      "upper": 2.4435,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_right_joint5",
+      "parent": "openarm_right_joint4",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.0955
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "lower": -1.5708,
+      "upper": 1.5708,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_right_joint6",
+      "parent": "openarm_right_joint5",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.1205
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "lower": -0.7854,
+      "upper": 0.7854,
+      "speed": 1.8,
+      "acceleration": 6.0
+    },
+    {
+      "name": "openarm_right_joint7",
+      "parent": "openarm_right_joint6",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "lower": -1.5708,
+      "upper": 1.5708,
+      "speed": 1.8,
+      "acceleration": 6.0
+    }
+  ],
+  "capsules": [
+    {
+      "name": "column",
+      "joint": null,
+      "a": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "b": [
+        0.0,
+        0.0,
+        0.75
+      ],
+      "radius": 0.048
+    },
+    {
+      "name": "chest",
+      "joint": null,
+      "a": [
+        0.0,
+        -0.091,
+        0.697
+      ],
+      "b": [
+        0.0,
+        0.091,
+        0.697
+      ],
+      "radius": 0.1
+    },
+    {
+      "name": "base",
+      "joint": null,
+      "a": [
+        -0.155,
+        0.0,
+        0.004
+      ],
+      "b": [
+        0.095,
+        0.0,
+        0.004
+      ],
+      "radius": 0.098
+    },
+    {
+      "name": "brace",
+      "joint": null,
+      "a": [
+        -0.122,
+        0.0,
+        0.02
+      ],
+      "b": [
+        -0.04,
+        0.0,
+        0.2
+      ],
+      "radius": 0.062
+    },
+    {
+      "name": "left.shoulder",
+      "joint": "openarm_left_joint1",
+      "a": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "b": [
+        0.0,
+        0.085,
+        0.0
+      ],
+      "radius": 0.061
+    },
+    {
+      "name": "left.hub",
+      "joint": "openarm_left_joint2",
+      "a": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.043
+      ],
+      "radius": 0.061
+    },
+    {
+      "name": "left.upper",
+      "joint": "openarm_left_joint3",
+      "a": [
+        0.0,
+        0.0,
+        -0.007
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.15
+      ],
+      "radius": 0.049
+    },
+    {
+      "name": "left.elbow",
+      "joint": "openarm_left_joint4",
+      "a": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.075
+      ],
+      "radius": 0.054
+    },
+    {
+      "name": "left.forearm",
+      "joint": "openarm_left_joint5",
+      "a": [
+        0.0,
+        0.0,
+        -0.01
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.115
+      ],
+      "radius": 0.047
+    },
+    {
+      "name": "left.wrist",
+      "joint": "openarm_left_joint6",
+      "a": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "b": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.051
+    },
+    {
+      "name": "left.palm",
+      "joint": "openarm_left_joint7",
+      "a": [
+        0.0105,
+        0.0,
+        -0.008
+      ],
+      "b": [
+        0.0105,
+        0.0,
+        -0.083
+      ],
+      "radius": 0.063
+    },
+    {
+      "name": "left.fingers",
+      "joint": "openarm_left_joint7",
+      "a": [
+        0.0,
+        -0.06,
+        -0.113
+      ],
+      "b": [
+        0.0,
+        0.06,
+        -0.113
+      ],
+      "radius": 0.069
+    },
+    {
+      "name": "right.shoulder",
+      "joint": "openarm_right_joint1",
+      "a": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "b": [
+        0.0,
+        -0.085,
+        0.0
+      ],
+      "radius": 0.061
+    },
+    {
+      "name": "right.hub",
+      "joint": "openarm_right_joint2",
+      "a": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.043
+      ],
+      "radius": 0.061
+    },
+    {
+      "name": "right.upper",
+      "joint": "openarm_right_joint3",
+      "a": [
+        0.0,
+        0.0,
+        -0.007
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.15
+      ],
+      "radius": 0.049
+    },
+    {
+      "name": "right.elbow",
+      "joint": "openarm_right_joint4",
+      "a": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.075
+      ],
+      "radius": 0.054
+    },
+    {
+      "name": "right.forearm",
+      "joint": "openarm_right_joint5",
+      "a": [
+        0.0,
+        0.0,
+        -0.01
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.115
+      ],
+      "radius": 0.047
+    },
+    {
+      "name": "right.wrist",
+      "joint": "openarm_right_joint6",
+      "a": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "b": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.051
+    },
+    {
+      "name": "right.palm",
+      "joint": "openarm_right_joint7",
+      "a": [
+        0.0105,
+        0.0,
+        -0.008
+      ],
+      "b": [
+        0.0105,
+        0.0,
+        -0.083
+      ],
+      "radius": 0.063
+    },
+    {
+      "name": "right.fingers",
+      "joint": "openarm_right_joint7",
+      "a": [
+        0.0,
+        -0.06,
+        -0.113
+      ],
+      "b": [
+        0.0,
+        0.06,
+        -0.113
+      ],
+      "radius": 0.069
+    }
+  ],
+  "planes": [
+    {
+      "name": "floor",
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "offset": 0
+    }
+  ],
+  "ignore": [
+    [
+      "left.shoulder",
+      "column"
+    ],
+    [
+      "left.shoulder",
+      "chest"
+    ],
+    [
+      "left.hub",
+      "column"
+    ],
+    [
+      "left.hub",
+      "chest"
+    ],
+    [
+      "left.hub",
+      "left.shoulder"
+    ],
+    [
+      "left.upper",
+      "chest"
+    ],
+    [
+      "left.upper",
+      "left.shoulder"
+    ],
+    [
+      "left.upper",
+      "left.hub"
+    ],
+    [
+      "left.elbow",
+      "left.hub"
+    ],
+    [
+      "left.elbow",
+      "left.upper"
+    ],
+    [
+      "left.forearm",
+      "left.upper"
+    ],
+    [
+      "left.forearm",
+      "left.elbow"
+    ],
+    [
+      "left.wrist",
+      "left.elbow"
+    ],
+    [
+      "left.wrist",
+      "left.forearm"
+    ],
+    [
+      "left.palm",
+      "left.forearm"
+    ],
+    [
+      "left.palm",
+      "left.wrist"
+    ],
+    [
+      "left.fingers",
+      "left.forearm"
+    ],
+    [
+      "left.fingers",
+      "left.wrist"
+    ],
+    [
+      "right.shoulder",
+      "column"
+    ],
+    [
+      "right.shoulder",
+      "chest"
+    ],
+    [
+      "right.hub",
+      "column"
+    ],
+    [
+      "right.hub",
+      "chest"
+    ],
+    [
+      "right.hub",
+      "right.shoulder"
+    ],
+    [
+      "right.upper",
+      "chest"
+    ],
+    [
+      "right.upper",
+      "right.shoulder"
+    ],
+    [
+      "right.upper",
+      "right.hub"
+    ],
+    [
+      "right.elbow",
+      "right.hub"
+    ],
+    [
+      "right.elbow",
+      "right.upper"
+    ],
+    [
+      "right.forearm",
+      "right.upper"
+    ],
+    [
+      "right.forearm",
+      "right.elbow"
+    ],
+    [
+      "right.wrist",
+      "right.elbow"
+    ],
+    [
+      "right.wrist",
+      "right.forearm"
+    ],
+    [
+      "right.palm",
+      "right.forearm"
+    ],
+    [
+      "right.palm",
+      "right.wrist"
+    ],
+    [
+      "right.fingers",
+      "right.forearm"
+    ],
+    [
+      "right.fingers",
+      "right.wrist"
+    ]
+  ],
+  "home": [
+    -0.4,
+    -0.33,
+    0,
+    1.15,
+    0,
+    0,
+    0,
+    0.4,
+    0.33,
+    0,
+    1.15,
+    0,
+    0,
+    0
+  ]
+}

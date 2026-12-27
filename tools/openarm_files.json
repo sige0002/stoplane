@@ -1,0 +1,19 @@
+{
+  "assets/arm/openarm_v2.0/meshes/collision/base_link/base_link.stl": "1539e97028085a39e08cc1768cb10191259f174888a08dba18130c66d371ce21",
+  "assets/arm/openarm_v2.0/meshes/collision/link1/link1.stl": "c4f22c74846a331f9c9e58004ac76e597282851de4ea5441bb62ee0b39e1098e",
+  "assets/arm/openarm_v2.0/meshes/collision/link2/link2.stl": "381f0c51a4d2bacb40a9782ecd9901877d5b32b9083329d39b741fc63a73a483",
+  "assets/arm/openarm_v2.0/meshes/collision/link3/link3.stl": "226580ff7341f6c1b1ad4236574eb5de479cfa75696ba1a8e06d2c11916dbe03",
+  "assets/arm/openarm_v2.0/meshes/collision/link4/link4.stl": "f3203852533ec5fc01dcb9a9feaccb062ee4cf49839e5820011eb08fe4991939",
+  "assets/arm/openarm_v2.0/meshes/collision/link5/link5.stl": "0910978b156ca10ec8593b7de1dad62b917fe09eae1a23ef2bdf22209ece715a",
+  "assets/arm/openarm_v2.0/meshes/collision/link6/link6.stl": "fe80f3b88f5688354a5e75dbe0d6bfb403444a84898465e838f74dc9b322be46",
+  "assets/body/v2.0/meshes/collision/symp_convex_6parts/base_bracket_left.stl": "34a10363bd26024e9bae30bde0cd4a2b1da4e7e6534e9c4c3344d88e11c51c15",
+  "assets/body/v2.0/meshes/collision/symp_convex_6parts/base_bracket_right.stl": "7311293376e6912f53fd4dad8a87e41a5d8f66d6c50b09faa355ddc04965c125",
+  "assets/body/v2.0/meshes/collision/symp_convex_6parts/base_plate.stl": "95f23ab9d24d89c222c8b47e8b8a3a1f322bf11696767acbbdacd4222942e61e",
+  "assets/body/v2.0/meshes/collision/symp_convex_6parts/chest_cover.stl": "86f951537bc36106db2bee9d26fb5dc6d1c0e53de3f1c4876affcc8abaaeec6f",
+  "assets/body/v2.0/meshes/collision/symp_convex_6parts/column.stl": "907e6599c37a4cfc304aafb057d644bdd783f4ecd367539783240f0f54771fb4",
+  "assets/body/v2.0/meshes/collision/symp_convex_6parts/diagonal_brace.stl": "ddd8bd6d84f987cdbb42beb09b294f05d1d80bdb409778ea3a518bf6e9b42d96",
+  "assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/ee_base_link.stl": "55b840a42e34958ac1e397b37150c98fe29e2abee04e8ad38ad223db1bc19b3b",
+  "assets/end_effector/pinch_gripper/meshes/collision/finger_inner/finger_inner.stl": "f9230ba2a53ee27401a8b84c7368f99d9cafb497c031491b1d982f7985c43916",
+  "assets/end_effector/pinch_gripper/meshes/collision/finger_outer/finger_outer.stl": "a00cfd3600f3998e2198c99a8cd41b55b267c6db88645b96c4eef840633e1e7b",
+  "assets/robot/openarm_v2.0/urdf/example/v2.urdf": "f5c72845fe0fe929d11ec84e3a40e390dc8444be7157736d4dfd97309a2da5af"
+}

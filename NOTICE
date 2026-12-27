@@ -1,0 +1,14 @@
+Stoplane
+
+The OpenArm V2 example uses the robot description and collision meshes
+from enactic/openarm_description, revision
+1717c4fa8948cb8156fb1eea48307f5634a269e2.
+https://github.com/enactic/openarm_description/tree/1717c4fa8948cb8156fb1eea48307f5634a269e2
+Copyright 2026 Enactic, Inc.
+Licensed under Apache-2.0 (see LICENSE).
+
+The package retains the two arm chains, uses example servo limits, replaces
+the collision model with capsule proxies, and omits accessories, dynamics
+and device interfaces. The viewer contains indexed meshes quantized to
+0.1 mm and rendered with new colors. See tools/openarm.py and
+tools/pack_meshes.py. No affiliation or endorsement is implied.
