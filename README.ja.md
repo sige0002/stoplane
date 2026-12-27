@@ -5,13 +5,13 @@
 上位AI・遠隔操作・軌道計画器が送る関節目標を、制御周期ごとに検査するC++17とPythonのライブラリです。単腕の胴体干渉、両腕の接近、床や固定治具との干渉を扱います。
 
 [![CI](https://github.com/sige0002/stoplane/actions/workflows/ci.yml/badge.svg)](https://github.com/sige0002/stoplane/actions/workflows/ci.yml)
-[English](README.md) · [デモをダウンロード](https://github.com/sige0002/stoplane/raw/refs/heads/main/docs/replay.html) · [動作原理](docs/contract.md) · [検証結果](docs/verification.md)
+[English](README.md) · [デモとソースをダウンロード（ZIP）](https://github.com/sige0002/stoplane/archive/refs/heads/main.zip) · [動作原理](docs/contract.md) · [検証結果](docs/verification.md)
 
-[![OpenArm V2が異なる二つの目標へ向かう途中で両手が接近する例](docs/preview.gif)](https://github.com/sige0002/stoplane/raw/refs/heads/main/docs/replay.html)
+[![OpenArm V2が異なる二つの目標へ向かう途中で両手が接近する例](docs/preview.gif)](https://github.com/sige0002/stoplane/archive/refs/heads/main.zip)
 
 出発姿勢と二つの目標姿勢はどちらも干渉しません。ところが、途中で指が交差します。公式の衝突メッシュを別のライブラリで照合したところ、このシミュレーションでは関節制限だけの場合に241フレーム中20フレームで接触があり、Stoplaneを通した場合は0でした。グラフは余裕を持たせたカプセル形状同士のすき間です。[検証方法](docs/openarm.md)
 
-[replay.html](https://github.com/sige0002/stoplane/raw/refs/heads/main/docs/replay.html) をダウンロードし、ブラウザで開くと操作できます。片腕と支柱が干渉する例、左右が独立して作業する例、推論結果が届かなくなる例も収録しています。通信や実機は不要です。
+[ZIP](https://github.com/sige0002/stoplane/archive/refs/heads/main.zip) を展開し、`docs/replay.html` をブラウザで開くと操作できます。片腕と支柱が干渉する例、左右が独立して作業する例、推論結果が届かなくなる例も収録しています。通信や実機は不要です。
 
 ## 試す
 

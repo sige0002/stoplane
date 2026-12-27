@@ -5,13 +5,13 @@
 Stoplane filters joint targets from a learned policy, teleoperator or planner. It checks for collisions between links, against the torso and against the scene, through the next control interval and a backup stop. Bring a URDF, a CSV log or just a C++17 compiler.
 
 [![CI](https://github.com/sige0002/stoplane/actions/workflows/ci.yml/badge.svg)](https://github.com/sige0002/stoplane/actions/workflows/ci.yml)
-[日本語](README.ja.md) · [Download the offline replay](https://github.com/sige0002/stoplane/raw/refs/heads/main/docs/replay.html) · [How it works](docs/contract.md) · [Benchmarks](docs/verification.md)
+[日本語](README.ja.md) · [Download demo and source (ZIP)](https://github.com/sige0002/stoplane/archive/refs/heads/main.zip) · [How it works](docs/contract.md) · [Benchmarks](docs/verification.md)
 
-[![OpenArm V2 approaches two distinct goals. One controller crosses the fingers. Stoplane adjusts both arms.](docs/preview.gif)](https://github.com/sige0002/stoplane/raw/refs/heads/main/docs/replay.html)
+[![OpenArm V2 approaches two distinct goals. One controller crosses the fingers. Stoplane adjusts both arms.](docs/preview.gif)](https://github.com/sige0002/stoplane/archive/refs/heads/main.zip)
 
 Both goals are clear. The fingers collide **on the way there**. In this simulation, an independent triangle-mesh check found contact on 20 of 241 sampled states with joint limits alone, and 0 of 241 with Stoplane. The plot shows the more conservative capsule gaps. [Reproduce the comparison](docs/openarm.md).
 
-**Try without installing.** Download [replay.html](https://github.com/sige0002/stoplane/raw/refs/heads/main/docs/replay.html) and open it locally. Drag to rotate, scrub the chart and switch between meshes and collision envelopes. Try the torso, independent motion and policy dropout cases. The replay needs no server or network.
+**Try without installing.** Download the [ZIP](https://github.com/sige0002/stoplane/archive/refs/heads/main.zip), extract it and open `docs/replay.html` locally. Drag to rotate, scrub the chart and switch between meshes and collision envelopes. Try the torso, independent motion and policy dropout cases. The replay needs no server or network.
 
 ## Run locally
 
